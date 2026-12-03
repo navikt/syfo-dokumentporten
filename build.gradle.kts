@@ -48,10 +48,10 @@ dependencies {
         // lz4-java 1.11.2 and snappy-java 1.1.10.7 come in via kafka-clients 4.4.0;
         // no patched kafka-clients release exists yet.
         implementation(libs.lz4.java) {
-            because("CVE-2026-106451 (GHSA-mcr4-qmvw-px4g), CVE-2026-106450, CVE-2026-106449, GHSA-48mj-8f7c-7qfm")
+            because("GHSA-mcr4-qmvw-px4g, GHSA-gm45-99xc-r7wv, GHSA-343h-94h5-c4wr, GHSA-48mj-8f7c-7qfm")
         }
         implementation(libs.snappy.java) {
-            because("CVE-2026-93451 (GHSA-gwq9-9ffj-mvrv), CVE-2026-108106 (GHSA-q233-g92q-qxp6), CVE-2026-116590")
+            because("GHSA-gwq9-9ffj-mvrv, GHSA-q233-g92q-qxp6, GHSA-xqrx-qh46-34m7")
         }
     }
 
