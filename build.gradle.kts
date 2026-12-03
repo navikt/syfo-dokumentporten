@@ -15,8 +15,8 @@ repositories {
     mavenCentral()
 }
 dependencies {
-    // Temporary security floors for transitive dependencies; remove when ktor, swagger-codegen
-    // and logstash-logback-encoder request patched versions.
+    // Temporary security floors for transitive dependencies; remove when ktor, swagger-codegen,
+    // logstash-logback-encoder and kafka-clients request patched versions.
     implementation(platform(libs.jackson.bom))
     implementation(platform(libs.tools.jackson.bom))
 
@@ -44,6 +44,14 @@ dependencies {
         // swagger-parser/json-schema-validator (ktor-server-openapi).
         implementation(libs.guava) {
             because("CVE-2026-102554")
+        }
+        // lz4-java 1.11.2 and snappy-java 1.1.10.7 come in via kafka-clients 4.4.0;
+        // no patched kafka-clients release exists yet.
+        implementation(libs.lz4.java) {
+            because("CVE-2026-106451 (GHSA-mcr4-qmvw-px4g), CVE-2026-106450, CVE-2026-106449, GHSA-48mj-8f7c-7qfm")
+        }
+        implementation(libs.snappy.java) {
+            because("CVE-2026-93451 (GHSA-gwq9-9ffj-mvrv), CVE-2026-108106 (GHSA-q233-g92q-qxp6), CVE-2026-116590")
         }
     }
 
