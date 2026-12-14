@@ -165,7 +165,7 @@ class DialogServiceTest :
 
             context("when PDL returns birthDate for a d-nummer") {
                 it("should generate title with PDL birthDate instead of fnr fallback") {
-                    // Arrange — d-nummer: day + 40 → fnrToBirthDate returns null
+                    // Arrange — d-nummer: day + 40
                     val doc = document().copy(
                         fnr = "41011999000",
                         fullName = "Test Person",

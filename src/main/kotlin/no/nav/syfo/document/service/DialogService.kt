@@ -15,8 +15,7 @@ class DialogService(private val dialogDAO: DialogDAO, private val pdlService: Pd
             val personInfo = pdlService.getPersonInfo(fnr)
             val birthDate = personInfo.birthDate?.let { LocalDate.parse(it) }
             if (birthDate != null) {
-                val nameOrFnr = personInfo.fullName ?: fnr
-                val newTitle = generateDialogTitle(nameOrFnr, fnr, birthDate)
+                val newTitle = generateDialogTitle(personInfo.fullName, birthDate)
                 return dialogDAO.updateDialogWithBirthDate(dialog.id, birthDate, newTitle)
             }
         }

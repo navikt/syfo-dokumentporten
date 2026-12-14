@@ -84,22 +84,11 @@ fun RoutingCall.getPrincipal(): Principal = when (attributes[TOKEN_ISSUER]) {
     else -> throw UnauthorizedException()
 }
 
-fun fnrToBirthDate(fnr: String): LocalDate? {
-    try {
-        val day = fnr.take(2)
-        val month = fnr.substring(2, 4)
-        val year = fnr.substring(4, 8)
-        return LocalDate.parse("$year-$month-$day")
-    } catch (e: DateTimeParseException) {
-        return null
-    }
-}
+const val UNNAMED_EMPLOYEE = "en ansatt"
 
-fun generateDialogTitle(nameOrFnr: String, fnr: String, birthDate: LocalDate?): String {
-    val titleEnding = if (birthDate != null) {
-        "(f. ${birthDate.format(DateTimeFormatter.ofPattern("dd.MM.yyyy"))})"
-    } else {
-        if (nameOrFnr != fnr) "($fnr)" else ""
-    }
-    return "Sykefraværsoppfølging for $nameOrFnr $titleEnding".trim()
-}
+private val BIRTH_DATE_FORMAT: DateTimeFormatter = DateTimeFormatter.ofPattern("dd.MM.yyyy")
+
+fun generateDialogTitle(fullName: String?, birthDate: LocalDate?): String = listOfNotNull(
+    "Sykefraværsoppfølging for ${fullName ?: UNNAMED_EMPLOYEE}",
+    birthDate?.let { "(f. ${it.format(BIRTH_DATE_FORMAT)})" },
+).joinToString(" ")

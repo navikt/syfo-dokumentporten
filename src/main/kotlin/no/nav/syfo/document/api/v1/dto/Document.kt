@@ -1,7 +1,8 @@
 package no.nav.syfo.document.api.v1.dto
 
 import com.fasterxml.jackson.annotation.JsonEnumDefaultValue
-import no.nav.syfo.document.api.v1.fnrToBirthDate
+import no.nav.syfo.document.api.v1.UNNAMED_EMPLOYEE
+import no.nav.syfo.document.api.v1.birthDateFromIdent
 import no.nav.syfo.document.api.v1.generateDialogTitle
 import no.nav.syfo.document.db.DialogEntity
 import no.nav.syfo.document.db.DocumentEntity
@@ -32,21 +33,18 @@ data class Document(
         dialog = dialog,
     )
 
-    fun toDialogEntity(): DialogEntity {
-        val nameOrFnr = fullName ?: fnr
-        val effectiveBirthDate = birthDate ?: fnrToBirthDate(fnr)
-
-        return DialogEntity(
-            title = generateDialogTitle(nameOrFnr, fnr, effectiveBirthDate),
-            summary = """
-                Her finner du alle dialogmøtebrev fra Nav og oppfølgingsplaner utarbeidet av nærmeste leder for $nameOrFnr.
-                Innholdet er tilgjengelig i 4 måneder fra delingsdatoen. 
-            """.trimIndent(),
-            fnr = fnr,
-            orgNumber = orgNumber,
-            birthDate = effectiveBirthDate,
-        )
-    }
+    // The birth date read from the ident is only shown in the title. birthDate stays null, so the birth date from
+    // PDL replaces it when the dialog is fetched again.
+    fun toDialogEntity(): DialogEntity = DialogEntity(
+        title = generateDialogTitle(fullName, birthDate ?: birthDateFromIdent(fnr)),
+        summary = """
+            Her finner du alle dialogmøtebrev fra Nav og oppfølgingsplaner utarbeidet av nærmeste leder for ${fullName ?: UNNAMED_EMPLOYEE}.
+            Innholdet er tilgjengelig i 4 måneder fra delingsdatoen. 
+        """.trimIndent(),
+        fnr = fnr,
+        orgNumber = orgNumber,
+        birthDate = birthDate,
+    )
 
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
