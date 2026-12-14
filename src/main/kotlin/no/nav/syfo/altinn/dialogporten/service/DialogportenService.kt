@@ -91,8 +91,7 @@ class DialogportenService(
                                 return@run null
                             }
                             val parsed = LocalDate.parse(birthDateString)
-                            val nameOrFnr = personInfo.fullName ?: document.dialog.fnr
-                            val newTitle = generateDialogTitle(nameOrFnr, document.dialog.fnr, parsed)
+                            val newTitle = generateDialogTitle(personInfo.fullName, parsed)
                             val updatedDialog = dialogDAO.updateDialogWithBirthDate(dialogId, parsed, newTitle)
                             updatedDialogs[dialogId] = updatedDialog
                             parsed
