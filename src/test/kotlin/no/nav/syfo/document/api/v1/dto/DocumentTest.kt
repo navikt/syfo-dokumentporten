@@ -31,6 +31,18 @@ class DocumentTest :
                 }
             }
 
+            it("should not store the birth date read from the ident, so a birth date from PDL can replace it") {
+                // Arrange
+                val document = document().copy(
+                    fnr = identWithInvalidControlDigit("020390", "123"),
+                    birthDate = null,
+                )
+                // Act
+                val dialog = document.toDialogEntity()
+                // Assert
+                dialog.birthDate shouldBe null
+            }
+
             it("should name an unnamed employee 'en ansatt' and never show the ident") {
                 // Arrange
                 val document = document().copy(
