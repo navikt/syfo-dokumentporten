@@ -9,7 +9,7 @@ updates:
       - ".github/workflows/*.lock.yml"
     schedule:
       interval: daily
-      time: "06:00"
+      time: "01:44"
       timezone: Europe/Oslo
     groups:
       actions:
@@ -26,6 +26,6 @@ updates:
     directory: "/"
     schedule:
       interval: daily
-      time: "06:00"
+      time: "01:44"
       timezone: Europe/Oslo
     open-pull-requests-limit: 20
