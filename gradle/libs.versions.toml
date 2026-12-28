@@ -23,7 +23,7 @@ micrometer-prometheus = "1.18.1"
 mockk="1.14.13"
 postgresql = "42.7.15"
 testcontainers = "1.21.4"
-fasterxml-uuid = "5.2.0"
+fasterxml-uuid = "5.2.1"
 logstashEncoder = "9.0"
 valkey-version = "5.5.0"
 
